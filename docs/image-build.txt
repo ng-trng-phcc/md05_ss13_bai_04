@@ -1,0 +1,85 @@
+ Image ss13-ecommerce-api:1.0 Building 
+#1 [internal] load local bake definitions
+#1 reading from stdin 561B done
+#1 DONE 0.0s
+
+#2 [internal] load build definition from Dockerfile
+#2 transferring dockerfile: 397B 0.0s done
+#2 DONE 0.1s
+
+#3 [internal] load metadata for docker.io/library/eclipse-temurin:21.0.13.1_2-jre-jammy
+#3 DONE 3.3s
+
+#4 [internal] load .dockerignore
+#4 transferring context: 102B done
+#4 DONE 0.1s
+
+#5 [1/3] FROM docker.io/library/eclipse-temurin:21.0.13.1_2-jre-jammy@sha256:a1f290685211bdddc1bae17d9de360807e6e2c21db84111d9420416786905e9c
+#5 resolve docker.io/library/eclipse-temurin:21.0.13.1_2-jre-jammy@sha256:a1f290685211bdddc1bae17d9de360807e6e2c21db84111d9420416786905e9c 0.0s done
+#5 ...
+
+#6 [internal] load build context
+#6 transferring context: 26.16MB 0.2s done
+#6 DONE 0.3s
+
+#5 [1/3] FROM docker.io/library/eclipse-temurin:21.0.13.1_2-jre-jammy@sha256:a1f290685211bdddc1bae17d9de360807e6e2c21db84111d9420416786905e9c
+#5 sha256:b9cd575e7f89de95cc5a36183dc40a21f687cb5c9f603ca630b305dd3b9e8c4b 0B / 2.46kB 0.2s
+#5 sha256:749e502be718823daf5192e189cf1380aa5a146a59eac9dd3a9d8196f980ca37 0B / 158B 0.3s
+#5 sha256:68f657798055abe586051d26fadd8a6c8e3156eb624fb696da94f4a1603dca7d 0B / 53.23MB 0.2s
+#5 sha256:50dab4226804d325b94a3bcea69be8a2d0241a6f8de3f79c3a14df45da56d594 0B / 16.13MB 0.2s
+#5 sha256:b9cd575e7f89de95cc5a36183dc40a21f687cb5c9f603ca630b305dd3b9e8c4b 2.46kB / 2.46kB 0.4s done
+#5 sha256:ba082564e6605eeb2e1abc91a762985d2e8afea393433de08e798c1eee36d028 0B / 30.07MB 0.2s
+#5 sha256:50dab4226804d325b94a3bcea69be8a2d0241a6f8de3f79c3a14df45da56d594 4.19MB / 16.13MB 1.1s
+#5 sha256:ba082564e6605eeb2e1abc91a762985d2e8afea393433de08e798c1eee36d028 2.10MB / 30.07MB 0.8s
+#5 sha256:68f657798055abe586051d26fadd8a6c8e3156eb624fb696da94f4a1603dca7d 6.29MB / 53.23MB 1.2s
+#5 sha256:50dab4226804d325b94a3bcea69be8a2d0241a6f8de3f79c3a14df45da56d594 10.49MB / 16.13MB 1.2s
+#5 sha256:ba082564e6605eeb2e1abc91a762985d2e8afea393433de08e798c1eee36d028 12.58MB / 30.07MB 0.9s
+#5 sha256:68f657798055abe586051d26fadd8a6c8e3156eb624fb696da94f4a1603dca7d 13.63MB / 53.23MB 1.4s
+#5 sha256:50dab4226804d325b94a3bcea69be8a2d0241a6f8de3f79c3a14df45da56d594 16.13MB / 16.13MB 1.3s done
+#5 sha256:ba082564e6605eeb2e1abc91a762985d2e8afea393433de08e798c1eee36d028 22.14MB / 30.07MB 1.1s
+#5 sha256:68f657798055abe586051d26fadd8a6c8e3156eb624fb696da94f4a1603dca7d 23.07MB / 53.23MB 1.5s
+#5 sha256:ba082564e6605eeb2e1abc91a762985d2e8afea393433de08e798c1eee36d028 30.07MB / 30.07MB 1.2s done
+#5 sha256:68f657798055abe586051d26fadd8a6c8e3156eb624fb696da94f4a1603dca7d 44.04MB / 53.23MB 1.8s
+#5 extracting sha256:ba082564e6605eeb2e1abc91a762985d2e8afea393433de08e798c1eee36d028
+#5 sha256:68f657798055abe586051d26fadd8a6c8e3156eb624fb696da94f4a1603dca7d 53.23MB / 53.23MB 2.0s
+#5 sha256:68f657798055abe586051d26fadd8a6c8e3156eb624fb696da94f4a1603dca7d 53.23MB / 53.23MB 2.0s done
+#5 extracting sha256:ba082564e6605eeb2e1abc91a762985d2e8afea393433de08e798c1eee36d028 1.2s done
+#5 DONE 3.1s
+
+#5 [1/3] FROM docker.io/library/eclipse-temurin:21.0.13.1_2-jre-jammy@sha256:a1f290685211bdddc1bae17d9de360807e6e2c21db84111d9420416786905e9c
+#5 extracting sha256:50dab4226804d325b94a3bcea69be8a2d0241a6f8de3f79c3a14df45da56d594
+#5 extracting sha256:50dab4226804d325b94a3bcea69be8a2d0241a6f8de3f79c3a14df45da56d594 0.6s done
+#5 DONE 3.7s
+
+#5 [1/3] FROM docker.io/library/eclipse-temurin:21.0.13.1_2-jre-jammy@sha256:a1f290685211bdddc1bae17d9de360807e6e2c21db84111d9420416786905e9c
+#5 extracting sha256:68f657798055abe586051d26fadd8a6c8e3156eb624fb696da94f4a1603dca7d
+#5 extracting sha256:68f657798055abe586051d26fadd8a6c8e3156eb624fb696da94f4a1603dca7d 1.4s done
+#5 DONE 5.0s
+
+#5 [1/3] FROM docker.io/library/eclipse-temurin:21.0.13.1_2-jre-jammy@sha256:a1f290685211bdddc1bae17d9de360807e6e2c21db84111d9420416786905e9c
+#5 extracting sha256:749e502be718823daf5192e189cf1380aa5a146a59eac9dd3a9d8196f980ca37 0.0s done
+#5 extracting sha256:b9cd575e7f89de95cc5a36183dc40a21f687cb5c9f603ca630b305dd3b9e8c4b 0.0s done
+#5 DONE 5.1s
+
+#7 [2/3] WORKDIR /app
+#7 DONE 0.2s
+
+#8 [3/3] COPY --chown=10001:10001 target/ecommerce-backend.jar /app/ecommerce-backend.jar
+#8 DONE 0.1s
+
+#9 exporting to image
+#9 exporting layers
+#9 exporting layers 1.1s done
+#9 exporting manifest sha256:b03446f4c5fcbc509af37b689a5e93af40247d2c821f955b56d09ede2c733da2 0.0s done
+#9 exporting config sha256:ca7b9d859bf40321ddb9c3d08551ec281a2f5a00bcf78a3431e24bdf62900437 0.0s done
+#9 exporting attestation manifest sha256:4d569bdfcc134854207cc31ca9189ad7f4af6399d0bba3c41c1bcd0ba682120e 0.0s done
+#9 exporting manifest list sha256:c6e220eda794d1834e10c3f833617ab2deb6d3f57484a8b356cba7a29b2e702a
+#9 exporting manifest list sha256:c6e220eda794d1834e10c3f833617ab2deb6d3f57484a8b356cba7a29b2e702a 0.0s done
+#9 naming to docker.io/library/ss13-ecommerce-api:1.0 done
+#9 unpacking to docker.io/library/ss13-ecommerce-api:1.0
+#9 unpacking to docker.io/library/ss13-ecommerce-api:1.0 0.3s done
+#9 DONE 1.5s
+
+#10 resolving provenance for metadata file
+#10 DONE 0.0s
+ Image ss13-ecommerce-api:1.0 Built 

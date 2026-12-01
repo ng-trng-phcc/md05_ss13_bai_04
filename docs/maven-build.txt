@@ -1,0 +1,82 @@
+[INFO] Scanning for projects...
+[INFO] Loaded 24706 auto-discovered prefixes for remote repository central (prefixes-central.txt)
+[INFO] 
+[INFO] --------------------< com.rikkei:ecommerce-backend >--------------------
+[INFO] Building ecommerce-backend 1.0.0
+[INFO]   from pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- clean:3.4.1:clean (default-clean) @ ecommerce-backend ---
+[INFO] 
+[INFO] --- resources:3.3.1:resources (default-resources) @ ecommerce-backend ---
+[INFO] Copying 1 resource from src/main/resources to target/classes
+[INFO] Copying 0 resource from src/main/resources to target/classes
+[INFO] 
+[INFO] --- compiler:3.14.1:compile (default-compile) @ ecommerce-backend ---
+[INFO] Recompiling the module because of changed source code.
+[INFO] Compiling 3 source files with javac [debug parameters release 21] to target/classes
+[INFO] 
+[INFO] --- resources:3.3.1:testResources (default-testResources) @ ecommerce-backend ---
+[INFO] skip non existing resourceDirectory /home/white_ember/DevOps-Lab/md05_ss13_bai_04/backend/src/test/resources
+[INFO] 
+[INFO] --- compiler:3.14.1:testCompile (default-testCompile) @ ecommerce-backend ---
+[INFO] Recompiling the module because of changed dependency.
+[INFO] Compiling 1 source file with javac [debug parameters release 21] to target/test-classes
+[INFO] 
+[INFO] --- surefire:3.5.6:test (default-test) @ ecommerce-backend ---
+[INFO] Using auto detected provider org.apache.maven.surefire.junitplatform.JUnitPlatformProvider
+[INFO] 
+[INFO] -------------------------------------------------------
+[INFO]  T E S T S
+[INFO] -------------------------------------------------------
+[INFO] Running com.rikkei.ecommerce.EcommerceBackendApplicationTests
+03:00:27.339 [main] INFO org.springframework.test.context.support.AnnotationConfigContextLoaderUtils -- Could not detect default configuration classes for test class [com.rikkei.ecommerce.EcommerceBackendApplicationTests]: EcommerceBackendApplicationTests does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+03:00:27.439 [main] INFO org.springframework.boot.test.context.SpringBootTestContextBootstrapper -- Found @SpringBootConfiguration com.rikkei.ecommerce.EcommerceBackendApplication for test class com.rikkei.ecommerce.EcommerceBackendApplicationTests
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+
+ :: Spring Boot ::               (v3.5.16)
+
+2026-12-02T03:00:27.765+07:00  INFO 80261 --- [ecommerce-backend] [           main] c.r.e.EcommerceBackendApplicationTests   : Starting EcommerceBackendApplicationTests using Java 21.0.13.1 with PID 80261 (started by white_ember in /home/white_ember/DevOps-Lab/md05_ss13_bai_04/backend)
+2026-12-02T03:00:27.766+07:00  INFO 80261 --- [ecommerce-backend] [           main] c.r.e.EcommerceBackendApplicationTests   : No active profile set, falling back to 1 default profile: "default"
+2026-12-02T03:00:28.514+07:00  INFO 80261 --- [ecommerce-backend] [           main] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat initialized with port 0 (http)
+2026-12-02T03:00:28.525+07:00  INFO 80261 --- [ecommerce-backend] [           main] o.apache.catalina.core.StandardService   : Starting service [Tomcat]
+2026-12-02T03:00:28.525+07:00  INFO 80261 --- [ecommerce-backend] [           main] o.apache.catalina.core.StandardEngine    : Starting Servlet engine: [Apache Tomcat/10.1.55]
+2026-12-02T03:00:28.552+07:00  INFO 80261 --- [ecommerce-backend] [           main] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring embedded WebApplicationContext
+2026-12-02T03:00:28.553+07:00  INFO 80261 --- [ecommerce-backend] [           main] w.s.c.ServletWebServerApplicationContext : Root WebApplicationContext: initialization completed in 776 ms
+2026-12-02T03:00:28.952+07:00  INFO 80261 --- [ecommerce-backend] [           main] o.s.b.a.e.web.EndpointLinksResolver      : Exposing 2 endpoints beneath base path '/actuator'
+2026-12-02T03:00:29.096+07:00  INFO 80261 --- [ecommerce-backend] [           main] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat started on port 36633 (http) with context path '/'
+2026-12-02T03:00:29.107+07:00  INFO 80261 --- [ecommerce-backend] [           main] c.r.e.EcommerceBackendApplicationTests   : Started EcommerceBackendApplicationTests in 1.58 seconds (process running for 2.236)
+Mockito is currently self-attaching to enable the inline-mock-maker. This will no longer work in future releases of the JDK. Please add Mockito as an agent to your build as described in Mockito's documentation: https://javadoc.io/doc/org.mockito/mockito-core/latest/org.mockito/org/mockito/Mockito.html#0.3
+OpenJDK 64-Bit Server VM warning: Sharing is only supported for boot loader classes because bootstrap classpath has been appended
+WARNING: A Java agent has been loaded dynamically (/home/white_ember/.m2/repository/net/bytebuddy/byte-buddy-agent/1.17.8/byte-buddy-agent-1.17.8.jar)
+WARNING: If a serviceability tool is in use, please run with -XX:+EnableDynamicAgentLoading to hide this warning
+WARNING: If a serviceability tool is not in use, please run with -Djdk.instrument.traceUsage for more information
+WARNING: Dynamic loading of agents will be disallowed by default in a future release
+2026-12-02T03:00:29.728+07:00  INFO 80261 --- [ecommerce-backend] [0-auto-1-exec-1] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring DispatcherServlet 'dispatcherServlet'
+2026-12-02T03:00:29.729+07:00  INFO 80261 --- [ecommerce-backend] [0-auto-1-exec-1] o.s.web.servlet.DispatcherServlet        : Initializing Servlet 'dispatcherServlet'
+2026-12-02T03:00:29.730+07:00  INFO 80261 --- [ecommerce-backend] [0-auto-1-exec-1] o.s.web.servlet.DispatcherServlet        : Completed initialization in 1 ms
+[INFO] Tests run: 4, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 2.766 s -- in com.rikkei.ecommerce.EcommerceBackendApplicationTests
+[INFO] 
+[INFO] Results:
+[INFO] 
+[INFO] Tests run: 4, Failures: 0, Errors: 0, Skipped: 0
+[INFO] 
+[INFO] 
+[INFO] --- jar:3.4.2:jar (default-jar) @ ecommerce-backend ---
+[INFO] Building jar: /home/white_ember/DevOps-Lab/md05_ss13_bai_04/backend/target/ecommerce-backend.jar
+[INFO] 
+[INFO] --- spring-boot:3.5.16:repackage (repackage) @ ecommerce-backend ---
+[INFO] Replacing main artifact /home/white_ember/DevOps-Lab/md05_ss13_bai_04/backend/target/ecommerce-backend.jar with repackaged archive, adding nested dependencies in BOOT-INF/.
+[INFO] The original artifact has been renamed to /home/white_ember/DevOps-Lab/md05_ss13_bai_04/backend/target/ecommerce-backend.jar.original
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD SUCCESS
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  5.956 s
+[INFO] Finished at: 2026-12-02T03:00:30+07:00
+[INFO] ------------------------------------------------------------------------

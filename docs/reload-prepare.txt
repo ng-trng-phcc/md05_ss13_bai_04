@@ -1,0 +1,8 @@
+Checking /etc/prometheus/prometheus.yml
+ SUCCESS: /etc/prometheus/prometheus.yml is valid prometheus config file syntax
+
+MOUNTED FILE: environment=staging present; SHA256 host/container match.
+ACTIVE CONFIG: unchanged, no environment label; backend/node still UP.
+Baseline ID= 24c1cb0722c901762fe114e62f66921154bc43f7144594890c7c8e4fe143f17b StartedAt= 2026-12-01T20:12:57.866550181Z
+process_start_time_seconds= 1796155977.09
+prometheus_config_last_reload_success_timestamp_seconds= 1796156398.1828058

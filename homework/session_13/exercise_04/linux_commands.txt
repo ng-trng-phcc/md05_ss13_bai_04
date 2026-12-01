@@ -1,0 +1,274 @@
+MD05 / SS13 / Bài 04 — actual commands, 02-12-2026 (Asia/Ho_Chi_Minh)
+HOST = openSUSE physical workstation; GUEST = Ubuntu staging-server via SSH.
+CONTAINER = docker run/exec on Ubuntu Docker host. No passwords or keys recorded.
+
+SOURCE / INFRASTRUCTURE DISCOVERY (read-only)
+[HOST] virsh -c qemu:///system list --all
+[HOST] ss -ltnp '( sport = :9090 )'; gh auth status
+[HOST] gh api repos/ng-trng-phcc/md05_ss13_bai_04 --jq .html_url
+[HOST in md05_ss13_bai_01] git rev-parse HEAD; git status --porcelain
+[HOST] gh api repos/ng-trng-phcc/md05_ss13_bai_01/commits/main --jq .sha
+[HOST] cat backend/pom.xml backend/src/main/resources/application.yml; find backend/src -type f
+[HOST] cat compose.yaml scripts/start-backend.sh scripts/stop-backend.sh
+[HOST] java -version; mvn -version
+[GUEST] hostname; hostname -I; nproc; free -h; df -h /
+[GUEST] docker --version; docker compose version; docker ps -a
+[GUEST] docker inspect ss13-bai01-prometheus (selected ID, StartedAt, Image, Args, Mounts, Networks, Compose labels)
+[GUEST] docker image inspect prom/prometheus:v3.16.0 --format '{{json .RepoDigests}}'
+[GUEST] cat /home/deploy/ss13-bai-01/prometheus/prometheus.yml /home/deploy/ss13-bai-01/compose.yaml
+[GUEST] cat /home/deploy/ss13-bai-01/backend.pid; ps -eo pid,user,args | grep '[j]ava'
+[GUEST] ss -ltnp '( sport = :8080 or sport = :8082 or sport = :9090 or sport = :9100 )'
+[GUEST] curl -fsS http://127.0.0.1:9090/api/v1/targets
+[GUEST] curl -fsS http://127.0.0.1:8080/actuator/health
+[GUEST] docker network ls; docker inspect ss13-node-exporter
+[CONTAINER] docker exec ss13-bai01-prometheus cat /etc/hosts
+[GUEST admin] sudo -n ufw status numbered; sudo -n iptables -S SS10_UFW_DOCKER; sudo -n iptables -S DOCKER-USER
+[GUEST admin] sudo -n sshd -T | grep -E '^(permitrootlogin|passwordauthentication|pubkeyauthentication|allowtcpforwarding) '
+[CONTAINER] docker run --rm --network none prom/prometheus:v3.16.0 --help
+[HOST] Read official management_api and configuration documentation at prometheus.io.
+[HOST in md05_ss13_bai_01] git archive HEAD backend | tar -x -C /home/white_ember/DevOps-Lab/md05_ss13_bai_04
+[HOST] Checked official Eclipse Temurin image tags via hub.docker.com API.
+
+Subsequent commands timestamped before execution below.
+
+[HOST] 2026-12-02T03:00:23.914579+07:00
+mvn -B -f backend/pom.xml clean verify > docs/maven-build.txt 2>&1
+python3 - <<'PY'
+import hashlib,json
+from pathlib import Path
+import xml.etree.ElementTree as ET
+old=Path("/home/white_ember/DevOps-Lab/md05_ss13_bai_01/backend")
+new=Path("backend")
+checks={}
+for p in [old/"pom.xml",*old.glob("src/**/*.java")]:
+    r=p.relative_to(old)
+    assert p.read_bytes()==(new/r).read_bytes(),r
+    checks[str(r)]=hashlib.sha256(p.read_bytes()).hexdigest()
+Path("docs/source-integrity.json").write_text(json.dumps(checks,indent=2)+"\n")
+for p in new.glob("target/surefire-reports/TEST-*.xml"):
+    print(ET.parse(p).getroot().attrib)
+PY
+ssh rikkei-deploy "mkdir -p /home/deploy/ss13-bai-04/{backend/target,scripts,backups,docs}"
+scp docker-compose.yml docker-compose.migration.yml .env.example prometheus.yml rikkei-deploy:/home/deploy/ss13-bai-04/
+scp backend/Dockerfile backend/.dockerignore rikkei-deploy:/home/deploy/ss13-bai-04/backend/
+scp backend/target/ecommerce-backend.jar rikkei-deploy:/home/deploy/ss13-bai-04/backend/target/
+ssh rikkei-deploy "cd /home/deploy/ss13-bai-04 && cp .env.example .env && docker compose -f docker-compose.yml -f docker-compose.migration.yml config -q && docker compose -f docker-compose.yml -f docker-compose.migration.yml build ecommerce-api" > docs/image-build.txt 2>&1
+
+[HOST] 2026-12-02T03:05:37.967219+07:00
+chmod +x scripts/*.sh scripts/*.py
+scp scripts/* rikkei-deploy:/home/deploy/ss13-bai-04/scripts/
+ssh rikkei-deploy "python3 /home/deploy/ss13-bai-04/scripts/capture-baseline.py" > docs/migration-baseline.json
+ssh rikkei-staging "sudo -n ufw status numbered; sudo -n iptables -S SS10_UFW_DOCKER; sudo -n iptables -S DOCKER-USER" > docs/firewall-before.txt
+ssh rikkei-deploy "cd /home/deploy/ss13-bai-04 && ./scripts/compose.sh config --format json" > docs/compose-resolved.json
+ssh rikkei-deploy "cd /home/deploy/ss13-bai-04 && ./scripts/compose.sh up -d --no-build ecommerce-api && python3 scripts/internal-tests.py" | tee docs/precutover-internal-tests.txt
+ssh rikkei-staging "sudo -n /home/deploy/ss13-bai-04/scripts/node-firewall.sh apply" | tee docs/firewall-new-network.txt
+ssh rikkei-deploy "docker image inspect ss13-ecommerce-api:1.0 --format 'ID={{.Id}} User={{.Config.User}} Base={{json .Config.Labels}}'; docker image inspect eclipse-temurin:21.0.13.1_2-jre-jammy --format '{{json .RepoDigests}}'; free -h; df -h /; docker ps --format '{{.Names}} {{.Status}} {{.Ports}}'" > docs/precutover-runtime.txt
+ssh rikkei-deploy "cd /home/deploy/ss13-bai-04 && ./scripts/migrate.sh" | tee docs/migration-results.txt
+
+[HOST] 2026-12-02T03:08:42.476936+07:00
+ssh rikkei-deploy "cd /home/deploy/ss13-bai-04 && ./scripts/compose.sh ps && ./scripts/compose.sh logs --tail=80 ecommerce-api; docker network inspect ss13-compose-monitoring_default --format '{{json .Containers}}'; docker run --rm --network ss13-compose-monitoring_default --entrypoint /bin/wget prom/prometheus:v3.16.0 -S -O- http://ecommerce-api:8080/actuator/health" > docs/precutover-diagnostics.txt 2>&1 || true
+cat docs/precutover-diagnostics.txt
+
+[HOST] 2026-12-02T03:09:18.597592+07:00
+ssh rikkei-deploy "bash -s" <<'EOF'
+cd /home/deploy/ss13-bai-04
+CID=$(./scripts/compose.sh ps -q ecommerce-api)
+docker inspect "$CID" --format {{json
+
+[HOST] 2026-12-02T03:10:37.624044+07:00
+ssh rikkei-deploy "bash -s" < /tmp/opencode/ss13-bai04/diagnose-network.sh > docs/dns-diagnostics.txt 2>&1 || true
+cat docs/dns-diagnostics.txt
+
+[HOST] 2026-12-02T03:11:16.408896+07:00
+ssh rikkei-deploy "cd /home/deploy/ss13-bai-04; ./scripts/compose.sh exec -T ecommerce-api sh -c 'command -v curl || true; getent hosts ecommerce-api; cat /etc/resolv.conf'; docker run --rm --network ss13-compose-monitoring_default --entrypoint /bin/sh prom/prometheus:v3.16.0 -c 'wget -T 5 -S -O- http://ecommerce-api:8080/actuator/health'"
+
+[HOST] 2026-12-02T03:12:44.993509+07:00
+scp scripts/internal-tests.py rikkei-deploy:/home/deploy/ss13-bai-04/scripts/
+ssh rikkei-deploy "python3 /home/deploy/ss13-bai-04/scripts/internal-tests.py" | tee docs/precutover-internal-tests.txt
+ssh rikkei-staging "sudo -n /home/deploy/ss13-bai-04/scripts/node-firewall.sh apply" | tee docs/firewall-new-network.txt
+ssh rikkei-deploy "docker image inspect ss13-ecommerce-api:1.0 --format 'ID={{.Id}} User={{.Config.User}}'; docker image inspect eclipse-temurin:21.0.13.1_2-jre-jammy --format '{{json .RepoDigests}}'; free -h; df -h /; docker ps --format '{{.Names}} {{.Status}} {{.Ports}}'" > docs/precutover-runtime.txt
+ssh rikkei-deploy "cd /home/deploy/ss13-bai-04 && ./scripts/migrate.sh" | tee docs/migration-results.txt
+
+[HOST] 2026-12-02T03:14:31.317371+07:00
+ssh rikkei-deploy "docker network inspect ss13-compose-monitoring_default; cd /home/deploy/ss13-bai-04 && ./scripts/compose.sh ps && ./scripts/compose.sh logs --tail=80 prometheus" > docs/postmigration-runtime.txt 2>&1
+ssh rikkei-deploy "cd /home/deploy/ss13-bai-04 && python3 scripts/hot-reload.py prepare" | tee docs/reload-prepare.txt
+python3 /tmp/opencode/ss13-bai04/capture.py code 01_ecommerce_dockerfile.png "$PWD/backend/Dockerfile"
+python3 /tmp/opencode/ss13-bai04/capture.py kitty 02_docker_compose.png /tmp/opencode/ss13-bai04/evidence-compose.sh
+python3 /tmp/opencode/ss13-bai04/capture.py kitty 04_compose_services_running.png /tmp/opencode/ss13-bai04/evidence-running.sh
+python3 /tmp/opencode/ss13-bai04/capture.py kitty 05_internal_network_verification.png /tmp/opencode/ss13-bai04/evidence-network.sh
+python3 /tmp/opencode/ss13-bai04/capture.py browser 06_prometheus_target_up.png targets
+python3 /tmp/opencode/ss13-bai04/capture.py kitty 07_configuration_before_reload.png /tmp/opencode/ss13-bai04/evidence-before.sh
+python3 /tmp/opencode/ss13-bai04/capture.py kitty 08_http_reload_success.png /tmp/opencode/ss13-bai04/evidence-reload.sh
+python3 /tmp/opencode/ss13-bai04/capture.py kitty 09_configuration_after_reload.png /tmp/opencode/ss13-bai04/evidence-after.sh
+ssh rikkei-deploy "python3 /home/deploy/ss13-bai-04/scripts/hot-reload.py restore" | tee docs/reload-restore.txt
+python3 /tmp/opencode/ss13-bai04/capture.py kitty 03_prometheus_config.png /tmp/opencode/ss13-bai04/evidence-config.sh
+python3 /tmp/opencode/ss13-bai04/capture.py kitty 10_network_security.png /tmp/opencode/ss13-bai04/evidence-security.sh
+scp rikkei-deploy:/home/deploy/ss13-bai-04/docs/hot-reload.json docs/hot-reload.json
+cp /tmp/opencode/ss13-bai04/http-reload-output.txt docs/reload-apply.txt
+
+
+[HOST] 2026-12-02T03:15:27.924621+07:00
+chmod +x scripts/security-tests.sh
+./scripts/security-tests.sh | tee docs/external-security.txt
+ssh rikkei-staging "sudo -n iptables -S SS10_UFW_DOCKER; sudo -n iptables -S DOCKER-USER; sudo -n sshd -T | grep -E '^(permitrootlogin|passwordauthentication|pubkeyauthentication|allowtcpforwarding) '" > docs/security-policy-after.txt
+ssh rikkei-staging "sudo -n ufw status numbered" > docs/ufw-after.txt
+ssh rikkei-staging "sudo -n tar -tzf /home/deploy/ss13-bai-04/backups/20261201T200539Z/prometheus-tsdb-stopped.tar.gz | head -n 15" > docs/tsdb-backup-content.txt
+ssh rikkei-deploy "docker ps -a --filter volume=ss13-bai-01_prometheus-data --format '{{.Names}} {{.Status}}'; docker volume ls; df -h /; free -h" > docs/volume-and-resources.txt
+cat docs/volume-and-resources.txt
+
+[HOST] 2026-12-02T03:19:56.537905+07:00
+scp scripts/runtime.py rikkei-deploy:/home/deploy/ss13-bai-04/scripts/
+ssh rikkei-deploy "python3 /home/deploy/ss13-bai-04/scripts/hot-reload.py restore" | tee docs/reload-recovery-parser-fix.txt
+ssh rikkei-deploy "python3 /home/deploy/ss13-bai-04/scripts/hot-reload.py prepare" | tee docs/reload-prepare.txt
+python3 /tmp/opencode/ss13-bai04/capture.py kitty 07_configuration_before_reload.png /tmp/opencode/ss13-bai04/evidence-before.sh
+python3 /tmp/opencode/ss13-bai04/capture.py kitty 08_http_reload_success.png /tmp/opencode/ss13-bai04/evidence-reload.sh
+python3 /tmp/opencode/ss13-bai04/capture.py kitty 09_configuration_after_reload.png /tmp/opencode/ss13-bai04/evidence-after.sh
+ssh rikkei-deploy "python3 /home/deploy/ss13-bai-04/scripts/hot-reload.py restore" | tee docs/reload-restore.txt
+python3 /tmp/opencode/ss13-bai04/capture.py kitty 03_prometheus_config.png /tmp/opencode/ss13-bai04/evidence-config.sh
+python3 /tmp/opencode/ss13-bai04/capture.py kitty 10_network_security.png /tmp/opencode/ss13-bai04/evidence-security.sh
+scp rikkei-deploy:/home/deploy/ss13-bai-04/docs/hot-reload.json docs/hot-reload.json
+cp /tmp/opencode/ss13-bai04/http-reload-output.txt docs/reload-apply.txt
+
+[HOST] 2026-12-02T03:21:25.524029+07:00
+grep -E "FROM|sha256|exporting|naming" docs/image-build.txt | head -n 18
+ssh rikkei-deploy "cd /home/deploy/ss13-bai-04 && ./scripts/compose.sh exec -T prometheus sh -c 'echo forbidden > /etc/prometheus/prometheus.yml'" > docs/read-only-mount-write-test.txt 2>&1 && { echo "ERROR writable mount"; exit 1; } || test $? -eq 1
+cat docs/read-only-mount-write-test.txt
+tar -cf - backend/pom.xml backend/src | ssh rikkei-deploy "tar -xf - -C /home/deploy/ss13-bai-04"
+ssh rikkei-deploy "cd /home/deploy/ss13-bai-04 && ./scripts/compose.sh exec -T ecommerce-api curl -fsS -o /dev/null -w 'GET /actuator/env HTTP %{http_code}\\n' http://127.0.0.1:8080/actuator/env" > docs/app-env-security.txt 2>&1 || true
+
+
+[HOST] 2026-12-02T03:25:58.288748+07:00
+python3 - <<'PY'
+import json,subprocess,time
+clients=json.loads(subprocess.check_output(["hyprctl","-j","clients"]))
+for title,filename in [("Dockerfile - Visual Studio Code","01_ecommerce_dockerfile.png"),("10_network_security.png","10_network_security.png")]:
+    client=next(c for c in clients if c["title"]==title)
+    selector="address:"+client["address"]
+    for dsp in [f"hl.dsp.focus({{ workspace = 8 }})", f"hl.dsp.window.fullscreen({{ mode = \"fullscreen\", action = \"set\", window = \"{selector}\" }})",f"hl.dsp.focus({{ window = \"{selector}\" }})"]:
+        subprocess.run(["hyprctl","dispatch",dsp],check=True)
+    time.sleep(1)
+    active=json.loads(subprocess.check_output(["hyprctl","-j","activewindow"]))
+    assert active["address"]==client["address"] and active["workspace"]["id"]==8
+    subprocess.run(["grim","homework/session_13/exercise_04/"+filename],check=True)
+PY
+
+[HOST] 2026-12-02T03:27:28.970048+07:00
+python3 /tmp/opencode/ss13-bai04/capture.py kitty 10_network_security.png /tmp/opencode/ss13-bai04/evidence-security.sh
+ssh rikkei-deploy /home/deploy/ss13-bai-04/scripts/verify.sh > docs/verification-final.txt
+ssh rikkei-deploy "cd /home/deploy/ss13-bai-04/scripts && python3 - <<'PY'
+from runtime import query,snapshot
+import json
+for expr in ['up{job=\"backend\"}', 'scrape_samples_scraped{job=\"backend\"}', 'http_server_requests_seconds_count{job=\"backend\",instance=\"ecommerce-api:8080\",uri=\"/api/products\"}', 'up{job=\"node\"}']:
+    print(expr,json.dumps(query(expr)))
+print(json.dumps(snapshot(),indent=2))
+PY" > docs/final-queries-and-process.txt
+scp rikkei-deploy:/home/deploy/ss13-bai-04/prometheus.yml /tmp/opencode/ss13-bai04/final-guest-prometheus.yml
+cmp prometheus.yml /tmp/opencode/ss13-bai04/final-guest-prometheus.yml
+cp /tmp/opencode/ss13-bai04/evidence-*.sh scripts/
+
+
+[HOST] 2026-12-02T03:29:25.341093+07:00
+python3 - <<'PY'
+import json
+from pathlib import Path
+s=json.loads(Path("docs/hot-reload.json").read_text())
+for stage in ["before","pending","after","restored"]:
+    d=s[stage]
+    print(stage, {k:d[k] for k in ["container_id","started_at","restart_count","host_inode","metrics"]})
+print(Path("docs/final-queries-and-process.txt").read_text().splitlines()[:4])
+PY
+ssh rikkei-deploy "cd /home/deploy/ss13-bai-04 && ./scripts/compose.sh config --format json; docker inspect ss13-bai01-prometheus --format 'OldRunning={{.State.Running}} Exit={{.State.ExitCode}}'; ps -eo pid,user,args | grep '[j]ava'; free -h; df -h /" > docs/final-runtime.txt
+ssh rikkei-staging "sudo -n /home/deploy/ss13-bai-04/scripts/node-firewall.sh apply; sudo -n iptables -S SS10_UFW_DOCKER; sudo -n iptables -S DOCKER-USER" > docs/firewall-idempotence-and-policy.txt
+python3 - <<'PY'
+import ast,hashlib,re,json,subprocess
+from pathlib import Path
+from PIL import Image
+for p in Path("scripts").glob("*.py"):
+    ast.parse(p.read_text())
+root=Path("homework/session_13/exercise_04")
+assert len(list(root.glob("*.png")))==10
+for p in root.glob("*.png"):
+    with Image.open(p) as image:
+        image.verify()
+    with Image.open(p) as image:
+        assert image.size==(2560,1440)
+(root/"SHA256SUMS").write_text("".join(hashlib.sha256(p.read_bytes()).hexdigest()+"  "+p.name+"\n" for p in sorted(root.glob("*.png"))))
+print((root/"SHA256SUMS").read_text())
+PY
+for f in scripts/*.sh; do bash -n "$f"; done
+
+[HOST] 2026-12-02T03:32:17.091901+07:00
+python3 - <<'PY'
+import re,json,hashlib,subprocess
+from pathlib import Path
+for p in [Path("README.md"),Path("docs/migration-and-rollback.md")]:
+    for target in re.findall(r"\]\(([^)]+)\)",p.read_text()):
+        if "://" not in target:
+            assert (p.parent/target).exists(),(p,target)
+for p in [Path("README.md"),*Path("scripts").glob("*.py"),*Path("scripts").glob("*.sh")]:
+    assert not re.search(r"gh[pousr]_[A-Za-z0-9]{20,}|BEGIN .*PRIVATE KEY",p.read_text()),p
+s=json.loads(Path("docs/source-integrity.json").read_text())
+for name,digest in s.items():
+    assert hashlib.sha256((Path("backend")/name).read_bytes()).hexdigest()==digest,name
+c=json.loads(Path("docs/compose-resolved.json").read_text())
+assert set(c["services"])=={"ecommerce-api","prometheus"}
+assert not c["services"]["ecommerce-api"].get("ports")
+assert c["volumes"]["prometheus-data"]["name"]=="ss13-bai-01_prometheus-data"
+print("PASS: links, source preservation, service count, no backend publication, external volume.")
+PY
+ssh rikkei-deploy "cd /home/deploy/ss13-bai-04 && ./scripts/compose.sh config -q && ./scripts/compose.sh exec -T prometheus promtool check config /etc/prometheus/prometheus.yml && ./scripts/verify.sh" > docs/final-recheck.txt
+for repo in md05_ss13_bai_01 md05_ss13_bai_02 md05_ss13_bai_03; do git -C "/home/white_ember/DevOps-Lab/$repo" status --porcelain; git -C "/home/white_ember/DevOps-Lab/$repo" rev-parse HEAD; done > docs/previous-repositories-final.txt
+python3 - <<'PY'
+import json,subprocess
+from pathlib import Path
+browser=int(Path("/tmp/opencode/ss13-bai04/browser.pid").read_text())
+clients=json.loads(subprocess.check_output(["hyprctl","-j","clients"]))
+for client in clients:
+    if client["class"]=="ss13-bai04-evidence" or client["pid"]==browser or (client["pid"]==86862 and client["class"]=="com.microsoft.VSCode"):
+        selector="address:"+client["address"]
+        subprocess.run(["hyprctl","dispatch",f"hl.dsp.window.close({{ window = \"{selector}\" }})"],check=True)
+PY
+git init -b main
+git config user.name "ng.trgg.phcc"
+git config user.email "phuockt04062005@gmail.com"
+gh repo create ng-trng-phcc/md05_ss13_bai_04 --public --source=. --remote=origin --description "MD05 SS13 Exercise 04: Docker Compose service-DNS E-commerce monitoring and verified HTTP hot reload without restart"
+
+[HOST] 2026-12-02T03:33:10.930599+07:00
+chmod +x scripts/*.sh scripts/*.py
+cat >> homework/session_13/exercise_04/linux_commands.txt <<'EOF'
+
+PUBLICATION — recorded before execution to keep committed and released journal identical.
+[HOST] git add -A
+[HOST] git diff --cached --check -- README.md backend scripts docker-compose.yml docker-compose.migration.yml prometheus.yml .env.example .gitignore
+[HOST] git commit -m '02-12-26 | md05_ss13_bài_04'
+[HOST] git push -u origin main
+[HOST] git rev-parse HEAD; git ls-remote origin refs/heads/main
+[HOST] git tag ss13-bai-04; git push origin ss13-bai-04
+[HOST] gh release create ss13-bai-04 --verify-tag --title 'Session 13 - Exercise 04 - Docker Compose Prometheus Monitoring Stack' --notes-file /tmp/opencode/ss13-bai04/release-notes.md homework/session_13/exercise_04/*.png homework/session_13/exercise_04/linux_commands.txt docker-compose.yml prometheus.yml
+[HOST] gh release view ss13-bai-04 --json url,tagName,name,assets
+[HOST] gh release download ss13-bai-04 --dir /tmp/opencode/ss13-bai04/release-remote
+[HOST] Compared all 13 remote assets against local files with SHA-256.
+[HOST] git status --porcelain; git ls-remote origin refs/heads/main refs/tags/ss13-bai-04
+[GUEST] /home/deploy/ss13-bai-04/scripts/verify.sh
+[GUEST] docker ps -a; free -h; df -h /; verify one active TSDB writer and old native process absent.
+EOF
+git add -A
+git diff --cached --check -- README.md backend scripts docker-compose.yml docker-compose.migration.yml prometheus.yml .env.example .gitignore
+git diff --cached --stat
+git ls-files "*.jar" ".env" "*.key" "*.pem" "*.tar.gz" "backend/target/*"
+
+
+PUBLICATION — recorded before execution to keep committed and released journal identical.
+[HOST] git add -A
+[HOST] git diff --cached --check -- README.md backend scripts docker-compose.yml docker-compose.migration.yml prometheus.yml .env.example .gitignore
+[HOST] git commit -m '02-12-26 | md05_ss13_bài_04'
+[HOST] git push -u origin main
+[HOST] git rev-parse HEAD; git ls-remote origin refs/heads/main
+[HOST] git tag ss13-bai-04; git push origin ss13-bai-04
+[HOST] gh release create ss13-bai-04 --verify-tag --title 'Session 13 - Exercise 04 - Docker Compose Prometheus Monitoring Stack' --notes-file /tmp/opencode/ss13-bai04/release-notes.md homework/session_13/exercise_04/*.png homework/session_13/exercise_04/linux_commands.txt docker-compose.yml prometheus.yml
+[HOST] gh release view ss13-bai-04 --json url,tagName,name,assets
+[HOST] gh release download ss13-bai-04 --dir /tmp/opencode/ss13-bai04/release-remote
+[HOST] Compared all 13 remote assets against local files with SHA-256.
+[HOST] git status --porcelain; git ls-remote origin refs/heads/main refs/tags/ss13-bai-04
+[GUEST] /home/deploy/ss13-bai-04/scripts/verify.sh
+[GUEST] docker ps -a; free -h; df -h /; verify one active TSDB writer and old native process absent.

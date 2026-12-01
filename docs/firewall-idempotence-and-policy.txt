@@ -1,0 +1,23 @@
+Source=172.19.0.0/16 Interface=br-e6b5a480fc76 Destination=172.17.0.1:9100
+Skipping adding existing rule
+Status: active
+
+     To                         Action      From
+     --                         ------      ----
+[ 1] 22/tcp                     ALLOW IN    Anywhere                  
+[ 2] 8080/tcp                   ALLOW IN    Anywhere                  
+[ 3] 8081/tcp                   DENY IN     Anywhere                  
+[ 4] 172.17.0.1 9100/tcp on br-1e9480ef8703 ALLOW IN    172.18.0.0/16              # ss13-bai03-node-scrape
+[ 5] 172.17.0.1 9100/tcp on br-e6b5a480fc76 ALLOW IN    172.19.0.0/16              # ss13-bai04-node-scrape
+[ 6] 22/tcp (v6)                ALLOW IN    Anywhere (v6)             
+[ 7] 8080/tcp (v6)              ALLOW IN    Anywhere (v6)             
+[ 8] 8081/tcp (v6)              DENY IN     Anywhere (v6)             
+
+-N SS10_UFW_DOCKER
+-A SS10_UFW_DOCKER -m conntrack --ctstate RELATED,ESTABLISHED -j ACCEPT
+-A SS10_UFW_DOCKER -i enp1s0 -p tcp -m conntrack --ctorigdstport 8080 -j ACCEPT
+-A SS10_UFW_DOCKER -i enp1s0 -p tcp -m conntrack --ctorigdstport 8081 -j DROP
+-A SS10_UFW_DOCKER -i enp1s0 -j DROP
+-A SS10_UFW_DOCKER -j RETURN
+-N DOCKER-USER
+-A DOCKER-USER -j SS10_UFW_DOCKER

@@ -1,0 +1,14 @@
+server:
+  address: 0.0.0.0
+  port: 8080
+
+spring:
+  application:
+    name: ecommerce-backend
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,prometheus
+        exclude: env,shutdown

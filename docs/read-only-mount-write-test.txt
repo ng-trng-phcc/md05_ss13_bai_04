@@ -1,0 +1,1 @@
+sh: line 0: can't create /etc/prometheus/prometheus.yml: Read-only file system

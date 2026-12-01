@@ -1,0 +1,81 @@
+{
+  "name": "ss13-compose-monitoring",
+  "networks": {
+    "default": {
+      "name": "ss13-compose-monitoring_default",
+      "ipam": {}
+    }
+  },
+  "services": {
+    "ecommerce-api": {
+      "restart": "unless-stopped",
+      "cap_drop": [
+        "ALL"
+      ],
+      "command": null,
+      "entrypoint": null,
+      "image": "ss13-ecommerce-api:1.0",
+      "mem_limit": "536870912",
+      "networks": {
+        "default": null
+      },
+      "security_opt": [
+        "no-new-privileges:true"
+      ],
+      "build": {
+        "context": "/home/deploy/ss13-bai-04/backend",
+        "dockerfile": "Dockerfile"
+      },
+      "expose": [
+        "8080"
+      ]
+    },
+    "prometheus": {
+      "restart": "unless-stopped",
+      "command": [
+        "--config.file=/etc/prometheus/prometheus.yml",
+        "--storage.tsdb.path=/prometheus",
+        "--web.enable-lifecycle",
+        "--no-config.auto-reload"
+      ],
+      "entrypoint": null,
+      "extra_hosts": [
+        "host.docker.internal=host-gateway"
+      ],
+      "image": "prom/prometheus:v3.16.0",
+      "networks": {
+        "default": null
+      },
+      "volumes": [
+        {
+          "type": "bind",
+          "source": "/home/deploy/ss13-bai-04/prometheus.yml",
+          "target": "/etc/prometheus/prometheus.yml",
+          "read_only": true,
+          "bind": {}
+        },
+        {
+          "type": "volume",
+          "source": "prometheus-data",
+          "target": "/prometheus",
+          "volume": {}
+        }
+      ],
+      "ports": [
+        {
+          "mode": "ingress",
+          "host_ip": "127.0.0.1",
+          "target": 9090,
+          "published": "9090",
+          "protocol": "tcp"
+        }
+      ]
+    }
+  },
+  "volumes": {
+    "prometheus-data": {
+      "name": "ss13-bai-01_prometheus-data",
+      "external": true
+    }
+  }
+}

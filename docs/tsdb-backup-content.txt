@@ -1,0 +1,9 @@
+./
+./queries.active
+./chunks_head/
+./chunks_head/000001
+./wal/
+./wal/00000003
+./wal/00000002
+./wal/00000000
+./wal/00000001

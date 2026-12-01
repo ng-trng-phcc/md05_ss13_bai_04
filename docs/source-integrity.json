@@ -1,0 +1,7 @@
+{
+  "pom.xml": "fca7badbf04ffb1c9d6078fdde15658eed4f3f76d8ec2c110849d688602b96e7",
+  "src/test/java/com/rikkei/ecommerce/EcommerceBackendApplicationTests.java": "626b0abd8b6ec52aad448bb31abc99c6362f308e07d2f8a378746a8f387a90f9",
+  "src/main/java/com/rikkei/ecommerce/ProductController.java": "509e5ed7293e847253db1e41548ce2ceae7aee3fe7937e03f557a2de077ccf42",
+  "src/main/java/com/rikkei/ecommerce/Product.java": "3b743c1cbfd4903c6c2e39e016c246875c140d9ca0b896ff6ebeb1de3284cf90",
+  "src/main/java/com/rikkei/ecommerce/EcommerceBackendApplication.java": "53aad2a8875ff811a827ceceff694f739259857219111ed790efada9567a8dde"
+}

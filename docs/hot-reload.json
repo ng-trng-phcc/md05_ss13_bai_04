@@ -1,0 +1,168 @@
+{
+  "before": {
+    "container_id": "24c1cb0722c901762fe114e62f66921154bc43f7144594890c7c8e4fe143f17b",
+    "started_at": "2026-12-01T20:12:57.866550181Z",
+    "restart_count": 0,
+    "metrics": {
+      "process_start_time_seconds": 1796155977.09,
+      "prometheus_config_last_reload_success_timestamp_seconds": 1796156398.1828058,
+      "prometheus_config_last_reload_successful": 1.0
+    },
+    "config": "global:\n  scrape_interval: 15s\n  scrape_timeout: 10s\n  evaluation_interval: 1m\n  metric_name_validation_scheme: utf8\n  scrape_native_histograms: false\n  extra_scrape_metrics: false\nruntime:\n  gogc: 75\n  log_level: info\nscrape_configs:\n- job_name: backend\n  honor_timestamps: true\n  track_timestamps_staleness: false\n  scrape_interval: 15s\n  scrape_timeout: 10s\n  scrape_protocols:\n  - OpenMetricsText1.0.0\n  - OpenMetricsText0.0.1\n  - PrometheusText1.0.0\n  - PrometheusText0.0.4\n  scrape_native_histograms: false\n  always_scrape_classic_histograms: false\n  convert_classic_histograms_to_nhcb: false\n  metrics_path: /actuator/prometheus\n  scheme: http\n  enable_compression: true\n  metric_name_validation_scheme: utf8\n  metric_name_escaping_scheme: allow-utf-8\n  extra_scrape_metrics: false\n  follow_redirects: true\n  enable_http2: true\n  static_configs:\n  - targets:\n    - ecommerce-api:8080\n- job_name: node\n  honor_timestamps: true\n  track_timestamps_staleness: false\n  scrape_interval: 15s\n  scrape_timeout: 10s\n  scrape_protocols:\n  - OpenMetricsText1.0.0\n  - OpenMetricsText0.0.1\n  - PrometheusText1.0.0\n  - PrometheusText0.0.4\n  scrape_native_histograms: false\n  always_scrape_classic_histograms: false\n  convert_classic_histograms_to_nhcb: false\n  metrics_path: /metrics\n  scheme: http\n  enable_compression: true\n  metric_name_validation_scheme: utf8\n  metric_name_escaping_scheme: allow-utf-8\n  extra_scrape_metrics: false\n  follow_redirects: true\n  enable_http2: true\n  static_configs:\n  - targets:\n    - host.docker.internal:9100\nstorage:\n  tsdb:\n    outofordertimewindow: 0\n    retention:\n      time: 15d\notlp:\n  translation_strategy: UnderscoreEscapingWithSuffixes\n  label_name_underscore_sanitization: true\n  label_name_preserve_multiple_underscores: true\n",
+    "mounted_sha256": "aa4dbb1ba8d38c2fd36d85ce66e6dbbf52fafe3d5f5b007d725397e5837a25e7",
+    "host_sha256": "aa4dbb1ba8d38c2fd36d85ce66e6dbbf52fafe3d5f5b007d725397e5837a25e7",
+    "host_inode": 551007
+  },
+  "pending": {
+    "container_id": "24c1cb0722c901762fe114e62f66921154bc43f7144594890c7c8e4fe143f17b",
+    "started_at": "2026-12-01T20:12:57.866550181Z",
+    "restart_count": 0,
+    "metrics": {
+      "process_start_time_seconds": 1796155977.09,
+      "prometheus_config_last_reload_success_timestamp_seconds": 1796156398.1828058,
+      "prometheus_config_last_reload_successful": 1.0
+    },
+    "config": "global:\n  scrape_interval: 15s\n  scrape_timeout: 10s\n  evaluation_interval: 1m\n  metric_name_validation_scheme: utf8\n  scrape_native_histograms: false\n  extra_scrape_metrics: false\nruntime:\n  gogc: 75\n  log_level: info\nscrape_configs:\n- job_name: backend\n  honor_timestamps: true\n  track_timestamps_staleness: false\n  scrape_interval: 15s\n  scrape_timeout: 10s\n  scrape_protocols:\n  - OpenMetricsText1.0.0\n  - OpenMetricsText0.0.1\n  - PrometheusText1.0.0\n  - PrometheusText0.0.4\n  scrape_native_histograms: false\n  always_scrape_classic_histograms: false\n  convert_classic_histograms_to_nhcb: false\n  metrics_path: /actuator/prometheus\n  scheme: http\n  enable_compression: true\n  metric_name_validation_scheme: utf8\n  metric_name_escaping_scheme: allow-utf-8\n  extra_scrape_metrics: false\n  follow_redirects: true\n  enable_http2: true\n  static_configs:\n  - targets:\n    - ecommerce-api:8080\n- job_name: node\n  honor_timestamps: true\n  track_timestamps_staleness: false\n  scrape_interval: 15s\n  scrape_timeout: 10s\n  scrape_protocols:\n  - OpenMetricsText1.0.0\n  - OpenMetricsText0.0.1\n  - PrometheusText1.0.0\n  - PrometheusText0.0.4\n  scrape_native_histograms: false\n  always_scrape_classic_histograms: false\n  convert_classic_histograms_to_nhcb: false\n  metrics_path: /metrics\n  scheme: http\n  enable_compression: true\n  metric_name_validation_scheme: utf8\n  metric_name_escaping_scheme: allow-utf-8\n  extra_scrape_metrics: false\n  follow_redirects: true\n  enable_http2: true\n  static_configs:\n  - targets:\n    - host.docker.internal:9100\nstorage:\n  tsdb:\n    outofordertimewindow: 0\n    retention:\n      time: 15d\notlp:\n  translation_strategy: UnderscoreEscapingWithSuffixes\n  label_name_underscore_sanitization: true\n  label_name_preserve_multiple_underscores: true\n",
+    "mounted_sha256": "5e78a4c5885a0fb537c562b3a3dd9784e983e9a48a602d358c03700c15ea6a00",
+    "host_sha256": "5e78a4c5885a0fb537c562b3a3dd9784e983e9a48a602d358c03700c15ea6a00",
+    "host_inode": 551007
+  },
+  "after": {
+    "container_id": "24c1cb0722c901762fe114e62f66921154bc43f7144594890c7c8e4fe143f17b",
+    "started_at": "2026-12-01T20:12:57.866550181Z",
+    "restart_count": 0,
+    "metrics": {
+      "process_start_time_seconds": 1796155977.09,
+      "prometheus_config_last_reload_success_timestamp_seconds": 1796156426.9672322,
+      "prometheus_config_last_reload_successful": 1.0
+    },
+    "config": "global:\n  scrape_interval: 15s\n  scrape_timeout: 10s\n  evaluation_interval: 1m\n  metric_name_validation_scheme: utf8\n  scrape_native_histograms: false\n  extra_scrape_metrics: false\nruntime:\n  gogc: 75\n  log_level: info\nscrape_configs:\n- job_name: backend\n  honor_timestamps: true\n  track_timestamps_staleness: false\n  scrape_interval: 15s\n  scrape_timeout: 10s\n  scrape_protocols:\n  - OpenMetricsText1.0.0\n  - OpenMetricsText0.0.1\n  - PrometheusText1.0.0\n  - PrometheusText0.0.4\n  scrape_native_histograms: false\n  always_scrape_classic_histograms: false\n  convert_classic_histograms_to_nhcb: false\n  metrics_path: /actuator/prometheus\n  scheme: http\n  enable_compression: true\n  metric_name_validation_scheme: utf8\n  metric_name_escaping_scheme: allow-utf-8\n  extra_scrape_metrics: false\n  follow_redirects: true\n  enable_http2: true\n  static_configs:\n  - targets:\n    - ecommerce-api:8080\n    labels:\n      environment: staging\n- job_name: node\n  honor_timestamps: true\n  track_timestamps_staleness: false\n  scrape_interval: 15s\n  scrape_timeout: 10s\n  scrape_protocols:\n  - OpenMetricsText1.0.0\n  - OpenMetricsText0.0.1\n  - PrometheusText1.0.0\n  - PrometheusText0.0.4\n  scrape_native_histograms: false\n  always_scrape_classic_histograms: false\n  convert_classic_histograms_to_nhcb: false\n  metrics_path: /metrics\n  scheme: http\n  enable_compression: true\n  metric_name_validation_scheme: utf8\n  metric_name_escaping_scheme: allow-utf-8\n  extra_scrape_metrics: false\n  follow_redirects: true\n  enable_http2: true\n  static_configs:\n  - targets:\n    - host.docker.internal:9100\nstorage:\n  tsdb:\n    outofordertimewindow: 0\n    retention:\n      time: 15d\notlp:\n  translation_strategy: UnderscoreEscapingWithSuffixes\n  label_name_underscore_sanitization: true\n  label_name_preserve_multiple_underscores: true\n",
+    "mounted_sha256": "5e78a4c5885a0fb537c562b3a3dd9784e983e9a48a602d358c03700c15ea6a00",
+    "host_sha256": "5e78a4c5885a0fb537c562b3a3dd9784e983e9a48a602d358c03700c15ea6a00",
+    "host_inode": 551007
+  },
+  "targets_apply": [
+    {
+      "discoveredLabels": {
+        "__address__": "ecommerce-api:8080",
+        "__always_scrape_classic_histograms__": "false",
+        "__convert_classic_histograms_to_nhcb__": "false",
+        "__metrics_path__": "/actuator/prometheus",
+        "__scheme__": "http",
+        "__scrape_interval__": "15s",
+        "__scrape_native_histograms__": "false",
+        "__scrape_timeout__": "10s",
+        "environment": "staging",
+        "job": "backend"
+      },
+      "labels": {
+        "environment": "staging",
+        "instance": "ecommerce-api:8080",
+        "job": "backend"
+      },
+      "scrapePool": "backend",
+      "scrapeUrl": "http://ecommerce-api:8080/actuator/prometheus",
+      "globalUrl": "http://ecommerce-api:8080/actuator/prometheus",
+      "lastError": "",
+      "lastScrape": "2026-12-01T20:20:31.160235249Z",
+      "lastScrapeDuration": 0.043943863,
+      "health": "up",
+      "scrapeInterval": "15s",
+      "scrapeTimeout": "10s"
+    },
+    {
+      "discoveredLabels": {
+        "__address__": "host.docker.internal:9100",
+        "__always_scrape_classic_histograms__": "false",
+        "__convert_classic_histograms_to_nhcb__": "false",
+        "__metrics_path__": "/metrics",
+        "__scheme__": "http",
+        "__scrape_interval__": "15s",
+        "__scrape_native_histograms__": "false",
+        "__scrape_timeout__": "10s",
+        "job": "node"
+      },
+      "labels": {
+        "instance": "host.docker.internal:9100",
+        "job": "node"
+      },
+      "scrapePool": "node",
+      "scrapeUrl": "http://host.docker.internal:9100/metrics",
+      "globalUrl": "http://host.docker.internal:9100/metrics",
+      "lastError": "",
+      "lastScrape": "2026-12-01T20:20:26.340711175Z",
+      "lastScrapeDuration": 0.037994735,
+      "health": "up",
+      "scrapeInterval": "15s",
+      "scrapeTimeout": "10s"
+    }
+  ],
+  "restored": {
+    "container_id": "24c1cb0722c901762fe114e62f66921154bc43f7144594890c7c8e4fe143f17b",
+    "started_at": "2026-12-01T20:12:57.866550181Z",
+    "restart_count": 0,
+    "metrics": {
+      "process_start_time_seconds": 1796155977.09,
+      "prometheus_config_last_reload_success_timestamp_seconds": 1796156470.5542274,
+      "prometheus_config_last_reload_successful": 1.0
+    },
+    "config": "global:\n  scrape_interval: 15s\n  scrape_timeout: 10s\n  evaluation_interval: 1m\n  metric_name_validation_scheme: utf8\n  scrape_native_histograms: false\n  extra_scrape_metrics: false\nruntime:\n  gogc: 75\n  log_level: info\nscrape_configs:\n- job_name: backend\n  honor_timestamps: true\n  track_timestamps_staleness: false\n  scrape_interval: 15s\n  scrape_timeout: 10s\n  scrape_protocols:\n  - OpenMetricsText1.0.0\n  - OpenMetricsText0.0.1\n  - PrometheusText1.0.0\n  - PrometheusText0.0.4\n  scrape_native_histograms: false\n  always_scrape_classic_histograms: false\n  convert_classic_histograms_to_nhcb: false\n  metrics_path: /actuator/prometheus\n  scheme: http\n  enable_compression: true\n  metric_name_validation_scheme: utf8\n  metric_name_escaping_scheme: allow-utf-8\n  extra_scrape_metrics: false\n  follow_redirects: true\n  enable_http2: true\n  static_configs:\n  - targets:\n    - ecommerce-api:8080\n- job_name: node\n  honor_timestamps: true\n  track_timestamps_staleness: false\n  scrape_interval: 15s\n  scrape_timeout: 10s\n  scrape_protocols:\n  - OpenMetricsText1.0.0\n  - OpenMetricsText0.0.1\n  - PrometheusText1.0.0\n  - PrometheusText0.0.4\n  scrape_native_histograms: false\n  always_scrape_classic_histograms: false\n  convert_classic_histograms_to_nhcb: false\n  metrics_path: /metrics\n  scheme: http\n  enable_compression: true\n  metric_name_validation_scheme: utf8\n  metric_name_escaping_scheme: allow-utf-8\n  extra_scrape_metrics: false\n  follow_redirects: true\n  enable_http2: true\n  static_configs:\n  - targets:\n    - host.docker.internal:9100\nstorage:\n  tsdb:\n    outofordertimewindow: 0\n    retention:\n      time: 15d\notlp:\n  translation_strategy: UnderscoreEscapingWithSuffixes\n  label_name_underscore_sanitization: true\n  label_name_preserve_multiple_underscores: true\n",
+    "mounted_sha256": "aa4dbb1ba8d38c2fd36d85ce66e6dbbf52fafe3d5f5b007d725397e5837a25e7",
+    "host_sha256": "aa4dbb1ba8d38c2fd36d85ce66e6dbbf52fafe3d5f5b007d725397e5837a25e7",
+    "host_inode": 551007
+  },
+  "targets_restore": [
+    {
+      "discoveredLabels": {
+        "__address__": "ecommerce-api:8080",
+        "__always_scrape_classic_histograms__": "false",
+        "__convert_classic_histograms_to_nhcb__": "false",
+        "__metrics_path__": "/actuator/prometheus",
+        "__scheme__": "http",
+        "__scrape_interval__": "15s",
+        "__scrape_native_histograms__": "false",
+        "__scrape_timeout__": "10s",
+        "job": "backend"
+      },
+      "labels": {
+        "instance": "ecommerce-api:8080",
+        "job": "backend"
+      },
+      "scrapePool": "backend",
+      "scrapeUrl": "http://ecommerce-api:8080/actuator/prometheus",
+      "globalUrl": "http://ecommerce-api:8080/actuator/prometheus",
+      "lastError": "",
+      "lastScrape": "2026-12-01T20:21:25.432785441Z",
+      "lastScrapeDuration": 0.022553735,
+      "health": "up",
+      "scrapeInterval": "15s",
+      "scrapeTimeout": "10s"
+    },
+    {
+      "discoveredLabels": {
+        "__address__": "host.docker.internal:9100",
+        "__always_scrape_classic_histograms__": "false",
+        "__convert_classic_histograms_to_nhcb__": "false",
+        "__metrics_path__": "/metrics",
+        "__scheme__": "http",
+        "__scrape_interval__": "15s",
+        "__scrape_native_histograms__": "false",
+        "__scrape_timeout__": "10s",
+        "job": "node"
+      },
+      "labels": {
+        "instance": "host.docker.internal:9100",
+        "job": "node"
+      },
+      "scrapePool": "node",
+      "scrapeUrl": "http://host.docker.internal:9100/metrics",
+      "globalUrl": "http://host.docker.internal:9100/metrics",
+      "lastError": "",
+      "lastScrape": "2026-12-01T20:21:11.340711175Z",
+      "lastScrapeDuration": 0.043601682,
+      "health": "up",
+      "scrapeInterval": "15s",
+      "scrapeTimeout": "10s"
+    }
+  ]
+}

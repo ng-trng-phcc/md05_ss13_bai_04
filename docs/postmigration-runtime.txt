@@ -1,0 +1,89 @@
+[
+    {
+        "Name": "ss13-compose-monitoring_default",
+        "Id": "e6b5a480fc768df0ea53bbea32470a2012216120dbc578b9860dbc08c77939b5",
+        "Created": "2026-12-01T20:05:40.953979527Z",
+        "Scope": "local",
+        "Driver": "bridge",
+        "EnableIPv4": true,
+        "EnableIPv6": false,
+        "IPAM": {
+            "Driver": "default",
+            "Options": null,
+            "Config": [
+                {
+                    "Subnet": "172.19.0.0/16",
+                    "Gateway": "172.19.0.1"
+                }
+            ]
+        },
+        "Internal": false,
+        "Attachable": false,
+        "Ingress": false,
+        "ConfigFrom": {
+            "Network": ""
+        },
+        "ConfigOnly": false,
+        "Options": {},
+        "Labels": {
+            "com.docker.compose.config-hash": "6db1d0c7dd4415a81420181c73d5ce34fd91fba1aa7f8cb5845e47a3d059d5be",
+            "com.docker.compose.network": "default",
+            "com.docker.compose.project": "ss13-compose-monitoring",
+            "com.docker.compose.version": "5.8.1"
+        },
+        "Containers": {
+            "24c1cb0722c901762fe114e62f66921154bc43f7144594890c7c8e4fe143f17b": {
+                "Name": "ss13-compose-monitoring-prometheus-1",
+                "EndpointID": "bf88ffae49e4adc2d6ec1f546261a8450e38f8536f0725a093855ba855f06a35",
+                "MacAddress": "0a:bf:a5:6c:4e:d5",
+                "IPv4Address": "172.19.0.3/16",
+                "IPv6Address": ""
+            },
+            "3afc6395c78c09cac934d05f3fca9b9d9322da3c95a0952b76b895c5b3d908c2": {
+                "Name": "ss13-compose-monitoring-ecommerce-api-1",
+                "EndpointID": "4be640cdd451ae30dd5d61df584df3e1fcdd8647d1b79b10320404c84982cf70",
+                "MacAddress": "d6:c9:63:e6:b8:b7",
+                "IPv4Address": "172.19.0.2/16",
+                "IPv6Address": ""
+            }
+        },
+        "Status": {
+            "IPAM": {
+                "Subnets": {
+                    "172.19.0.0/16": {
+                        "IPsInUse": 5,
+                        "DynamicIPsAvailable": 65531
+                    }
+                }
+            }
+        }
+    }
+]
+NAME                                      IMAGE                     COMMAND                  SERVICE         CREATED              STATUS              PORTS
+ss13-compose-monitoring-ecommerce-api-1   ss13-ecommerce-api:1.0    "java -Xms64m -Xmx25…"   ecommerce-api   8 minutes ago        Up 8 minutes        8080/tcp
+ss13-compose-monitoring-prometheus-1      prom/prometheus:v3.16.0   "/bin/prometheus --c…"   prometheus      About a minute ago   Up About a minute   127.0.0.1:9090->9090/tcp
+prometheus-1  | time=2026-12-01T20:12:58.086Z level=INFO source=main.go:1793 msg="updated GOGC" old=100 new=75
+prometheus-1  | time=2026-12-01T20:12:58.087Z level=INFO source=main.go:830 msg="Leaving GOMAXPROCS=2: CPU quota undefined" component=automaxprocs
+prometheus-1  | time=2026-12-01T20:12:58.087Z level=INFO source=memlimit.go:177 msg="GOMEMLIMIT is updated" component=automemlimit package=github.com/KimMachineGun/automemlimit/memlimit GOMEMLIMIT=1853050060 previous=9223372036854775807
+prometheus-1  | time=2026-12-01T20:12:58.088Z level=INFO source=main.go:939 msg="Starting Prometheus Server" mode=server version="(version=3.16.0, branch=HEAD, revision=e2e28adeee2c5883d000fc82aca6008cfbf7e96d)"
+prometheus-1  | time=2026-12-01T20:12:58.088Z level=INFO source=main.go:944 msg="operational information" build_context="(go=go1.27.3, platform=linux/amd64, user=root@880187fc0808, date=20261105-15:13:16, tags=netgo,builtinassets)" host_details="(Linux 5.15.0-204-generic #214-Ubuntu SMP Fri Nov 6 00:52:52 UTC 2026 x86_64 24c1cb0722c9 (none))" fd_limits="(soft=524287, hard=524288)" vm_limits="(soft=unlimited, hard=unlimited)"
+prometheus-1  | time=2026-12-01T20:12:58.189Z level=INFO source=web.go:731 msg="Start listening for connections" component=web address=0.0.0.0:9090
+prometheus-1  | time=2026-12-01T20:12:58.189Z level=INFO source=main.go:1521 msg="Starting TSDB ..."
+prometheus-1  | time=2026-12-01T20:12:58.191Z level=INFO source=head.go:762 msg="Replaying on-disk memory mappable chunks if any" component=tsdb
+prometheus-1  | time=2026-12-01T20:12:58.191Z level=INFO source=head.go:847 msg="On-disk memory mappable chunks replay completed" component=tsdb duration=215.366µs
+prometheus-1  | time=2026-12-01T20:12:58.191Z level=INFO source=head.go:855 msg="Replaying WAL, this may take a while" component=tsdb
+prometheus-1  | time=2026-12-01T20:12:58.192Z level=INFO source=head.go:950 msg="WAL segment loaded" component=tsdb segment=0 maxSegment=4 duration=1.402826ms
+prometheus-1  | time=2026-12-01T20:12:58.194Z level=INFO source=head.go:950 msg="WAL segment loaded" component=tsdb segment=1 maxSegment=4 duration=1.815286ms
+prometheus-1  | time=2026-12-01T20:12:58.197Z level=INFO source=tls_config.go:395 msg="Listening on" component=web address=[::]:9090
+prometheus-1  | time=2026-12-01T20:12:58.197Z level=INFO source=tls_config.go:398 msg="TLS is disabled." component=web http2=false address=[::]:9090
+prometheus-1  | time=2026-12-01T20:12:58.198Z level=INFO source=head.go:950 msg="WAL segment loaded" component=tsdb segment=2 maxSegment=4 duration=3.527086ms
+prometheus-1  | time=2026-12-01T20:12:58.211Z level=INFO source=head.go:950 msg="WAL segment loaded" component=tsdb segment=3 maxSegment=4 duration=13.470052ms
+prometheus-1  | time=2026-12-01T20:12:58.212Z level=INFO source=head.go:950 msg="WAL segment loaded" component=tsdb segment=4 maxSegment=4 duration=196.782µs
+prometheus-1  | time=2026-12-01T20:12:58.212Z level=INFO source=head.go:987 msg="WAL replay completed" component=tsdb checkpoint_replay_duration=27.667µs wal_replay_duration=20.904987ms wbl_replay_duration=235ns chunk_snapshot_load_duration=0s mmap_chunk_replay_duration=215.366µs total_replay_duration=21.172804ms
+prometheus-1  | time=2026-12-01T20:12:58.213Z level=INFO source=main.go:1542 msg="filesystem information" fs_type=EXT4_SUPER_MAGIC
+prometheus-1  | time=2026-12-01T20:12:58.213Z level=INFO source=main.go:1545 msg="TSDB started"
+prometheus-1  | time=2026-12-01T20:12:58.213Z level=INFO source=main.go:1744 msg="Loading configuration file" filename=/etc/prometheus/prometheus.yml
+prometheus-1  | time=2026-12-01T20:12:58.213Z level=INFO source=main.go:1148 msg="TSDB retention updated" duration=15d size=0B percentage=0
+prometheus-1  | time=2026-12-01T20:12:58.214Z level=INFO source=main.go:1786 msg="Completed loading of configuration file" db_storage=81.052µs remote_storage=5.847µs web_handler=426ns query_engine=957ns scrape=180.043µs scrape_sd=34.037µs notify=1.182µs notify_sd=786ns rules=1.372µs tracing=3.085µs filename=/etc/prometheus/prometheus.yml totalDuration=574.992µs
+prometheus-1  | time=2026-12-01T20:12:58.214Z level=INFO source=main.go:1506 msg="Server is ready to receive web requests."
+prometheus-1  | time=2026-12-01T20:12:58.214Z level=INFO source=manager.go:235 msg="Starting rule manager..." component="rule manager"

@@ -1,0 +1,10 @@
+.env
+backend/target/
+*.jar
+*.log
+*.pid
+__pycache__/
+backups/
+*.tar.gz
+*.key
+*.pem

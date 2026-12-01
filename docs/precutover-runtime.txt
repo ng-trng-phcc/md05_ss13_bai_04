@@ -1,0 +1,10 @@
+ID=sha256:c6e220eda794d1834e10c3f833617ab2deb6d3f57484a8b356cba7a29b2e702a User=10001:10001
+
+               total        used        free      shared  buff/cache   available
+Mem:           1.9Gi       623Mi        90Mi       1.0Mi       1.2Gi       1.1Gi
+Swap:             0B          0B          0B
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/vda1        20G  4.2G   16G  22% /
+ss13-compose-monitoring-ecommerce-api-1 Up 7 minutes 8080/tcp
+ss13-node-exporter Up 40 minutes 
+ss13-bai01-prometheus Up 2 hours 127.0.0.1:9090->9090/tcp

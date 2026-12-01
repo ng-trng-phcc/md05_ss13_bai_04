@@ -1,0 +1,15 @@
+Source=172.19.0.0/16 Interface=br-e6b5a480fc76 Destination=172.17.0.1:9100
+Rule added
+Status: active
+
+     To                         Action      From
+     --                         ------      ----
+[ 1] 22/tcp                     ALLOW IN    Anywhere                  
+[ 2] 8080/tcp                   ALLOW IN    Anywhere                  
+[ 3] 8081/tcp                   DENY IN     Anywhere                  
+[ 4] 172.17.0.1 9100/tcp on br-1e9480ef8703 ALLOW IN    172.18.0.0/16              # ss13-bai03-node-scrape
+[ 5] 172.17.0.1 9100/tcp on br-e6b5a480fc76 ALLOW IN    172.19.0.0/16              # ss13-bai04-node-scrape
+[ 6] 22/tcp (v6)                ALLOW IN    Anywhere (v6)             
+[ 7] 8080/tcp (v6)              ALLOW IN    Anywhere (v6)             
+[ 8] 8081/tcp (v6)              DENY IN     Anywhere (v6)             
+

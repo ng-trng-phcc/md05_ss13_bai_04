@@ -1,0 +1,24 @@
+NAME                                      IMAGE                    COMMAND                  SERVICE         CREATED         STATUS         PORTS
+ss13-compose-monitoring-ecommerce-api-1   ss13-ecommerce-api:1.0   "java -Xms64m -Xmx25…"   ecommerce-api   3 minutes ago   Up 3 minutes   8080/tcp
+ecommerce-api-1  | 
+ecommerce-api-1  |   .   ____          _            __ _ _
+ecommerce-api-1  |  /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+ecommerce-api-1  | ( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ecommerce-api-1  |  \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+ecommerce-api-1  |   '  |____| .__|_| |_|_| |_\__, | / / / /
+ecommerce-api-1  |  =========|_|==============|___/=/_/_/_/
+ecommerce-api-1  | 
+ecommerce-api-1  |  :: Spring Boot ::               (v3.5.16)
+ecommerce-api-1  | 
+ecommerce-api-1  | 2026-12-01T20:05:42.981Z  INFO 1 --- [ecommerce-backend] [           main] c.r.e.EcommerceBackendApplication        : Starting EcommerceBackendApplication v1.0.0 using Java 21.0.13.1 with PID 1 (/app/ecommerce-backend.jar started by ? in /app)
+ecommerce-api-1  | 2026-12-01T20:05:42.984Z  INFO 1 --- [ecommerce-backend] [           main] c.r.e.EcommerceBackendApplication        : No active profile set, falling back to 1 default profile: "default"
+ecommerce-api-1  | 2026-12-01T20:05:44.915Z  INFO 1 --- [ecommerce-backend] [           main] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat initialized with port 8080 (http)
+ecommerce-api-1  | 2026-12-01T20:05:44.931Z  INFO 1 --- [ecommerce-backend] [           main] o.apache.catalina.core.StandardService   : Starting service [Tomcat]
+ecommerce-api-1  | 2026-12-01T20:05:44.932Z  INFO 1 --- [ecommerce-backend] [           main] o.apache.catalina.core.StandardEngine    : Starting Servlet engine: [Apache Tomcat/10.1.55]
+ecommerce-api-1  | 2026-12-01T20:05:44.995Z  INFO 1 --- [ecommerce-backend] [           main] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring embedded WebApplicationContext
+ecommerce-api-1  | 2026-12-01T20:05:45.000Z  INFO 1 --- [ecommerce-backend] [           main] w.s.c.ServletWebServerApplicationContext : Root WebApplicationContext: initialization completed in 1827 ms
+ecommerce-api-1  | 2026-12-01T20:05:45.888Z  INFO 1 --- [ecommerce-backend] [           main] o.s.b.a.e.web.EndpointLinksResolver      : Exposing 2 endpoints beneath base path '/actuator'
+ecommerce-api-1  | 2026-12-01T20:05:46.011Z  INFO 1 --- [ecommerce-backend] [           main] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat started on port 8080 (http) with context path '/'
+ecommerce-api-1  | 2026-12-01T20:05:46.032Z  INFO 1 --- [ecommerce-backend] [           main] c.r.e.EcommerceBackendApplication        : Started EcommerceBackendApplication in 3.815 seconds (process running for 4.693)
+{"3afc6395c78c09cac934d05f3fca9b9d9322da3c95a0952b76b895c5b3d908c2":{"Name":"ss13-compose-monitoring-ecommerce-api-1","EndpointID":"4be640cdd451ae30dd5d61df584df3e1fcdd8647d1b79b10320404c84982cf70","MacAddress":"d6:c9:63:e6:b8:b7","IPv4Address":"172.19.0.2/16","IPv6Address":""}}
+wget: bad address 'ecommerce-api:8080'

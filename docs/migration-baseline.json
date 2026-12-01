@@ -1,0 +1,231 @@
+{
+  "backup_directory": "/home/deploy/ss13-bai-04/backups/20261201T200539Z",
+  "old_container_id": "3e9b5b4a25c7e0427b9c03f730e29d36c9506025a666f978e85fe744f415cb8a",
+  "old_container_started": "2026-12-01T18:07:57.536256886Z",
+  "old_args": [
+    "--config.file=/etc/prometheus/prometheus.yml",
+    "--storage.tsdb.path=/prometheus"
+  ],
+  "old_image": "prom/prometheus:v3.16.0",
+  "volume": "ss13-bai-01_prometheus-data",
+  "native_pid": 3674,
+  "native_command": "java -jar /home/deploy/ss13-bai-01/scripts/../ecommerce-backend.jar ",
+  "historical_time": 1796155419,
+  "history": {
+    "up{job=\"backend\",instance=\"host.docker.internal:8080\"}": {
+      "status": "success",
+      "data": {
+        "resultType": "vector",
+        "result": [
+          {
+            "metric": {
+              "__name__": "up",
+              "instance": "host.docker.internal:8080",
+              "job": "backend"
+            },
+            "value": [
+              1796155419,
+              "1"
+            ]
+          }
+        ]
+      }
+    },
+    "jvm_memory_used_bytes{job=\"backend\",instance=\"host.docker.internal:8080\"}": {
+      "status": "success",
+      "data": {
+        "resultType": "vector",
+        "result": [
+          {
+            "metric": {
+              "__name__": "jvm_memory_used_bytes",
+              "area": "heap",
+              "id": "G1 Eden Space",
+              "instance": "host.docker.internal:8080",
+              "job": "backend"
+            },
+            "value": [
+              1796155419,
+              "8388608"
+            ]
+          },
+          {
+            "metric": {
+              "__name__": "jvm_memory_used_bytes",
+              "area": "heap",
+              "id": "G1 Old Gen",
+              "instance": "host.docker.internal:8080",
+              "job": "backend"
+            },
+            "value": [
+              1796155419,
+              "18503328"
+            ]
+          },
+          {
+            "metric": {
+              "__name__": "jvm_memory_used_bytes",
+              "area": "heap",
+              "id": "G1 Survivor Space",
+              "instance": "host.docker.internal:8080",
+              "job": "backend"
+            },
+            "value": [
+              1796155419,
+              "1287168"
+            ]
+          },
+          {
+            "metric": {
+              "__name__": "jvm_memory_used_bytes",
+              "area": "nonheap",
+              "id": "CodeHeap 'non-nmethods'",
+              "instance": "host.docker.internal:8080",
+              "job": "backend"
+            },
+            "value": [
+              1796155419,
+              "1600000"
+            ]
+          },
+          {
+            "metric": {
+              "__name__": "jvm_memory_used_bytes",
+              "area": "nonheap",
+              "id": "CodeHeap 'non-profiled nmethods'",
+              "instance": "host.docker.internal:8080",
+              "job": "backend"
+            },
+            "value": [
+              1796155419,
+              "3800960"
+            ]
+          },
+          {
+            "metric": {
+              "__name__": "jvm_memory_used_bytes",
+              "area": "nonheap",
+              "id": "CodeHeap 'profiled nmethods'",
+              "instance": "host.docker.internal:8080",
+              "job": "backend"
+            },
+            "value": [
+              1796155419,
+              "14382720"
+            ]
+          },
+          {
+            "metric": {
+              "__name__": "jvm_memory_used_bytes",
+              "area": "nonheap",
+              "id": "Compressed Class Space",
+              "instance": "host.docker.internal:8080",
+              "job": "backend"
+            },
+            "value": [
+              1796155419,
+              "5140928"
+            ]
+          },
+          {
+            "metric": {
+              "__name__": "jvm_memory_used_bytes",
+              "area": "nonheap",
+              "id": "Metaspace",
+              "instance": "host.docker.internal:8080",
+              "job": "backend"
+            },
+            "value": [
+              1796155419,
+              "41666536"
+            ]
+          }
+        ]
+      }
+    },
+    "up{job=\"node\"}": {
+      "status": "success",
+      "data": {
+        "resultType": "vector",
+        "result": [
+          {
+            "metric": {
+              "__name__": "up",
+              "instance": "host.docker.internal:9100",
+              "job": "node"
+            },
+            "value": [
+              1796155419,
+              "1"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "targets": {
+    "status": "success",
+    "data": {
+      "activeTargets": [
+        {
+          "discoveredLabels": {
+            "__address__": "host.docker.internal:8080",
+            "__always_scrape_classic_histograms__": "false",
+            "__convert_classic_histograms_to_nhcb__": "false",
+            "__metrics_path__": "/actuator/prometheus",
+            "__scheme__": "http",
+            "__scrape_interval__": "15s",
+            "__scrape_native_histograms__": "false",
+            "__scrape_timeout__": "10s",
+            "job": "backend"
+          },
+          "labels": {
+            "instance": "host.docker.internal:8080",
+            "job": "backend"
+          },
+          "scrapePool": "backend",
+          "scrapeUrl": "http://host.docker.internal:8080/actuator/prometheus",
+          "globalUrl": "http://host.docker.internal:8080/actuator/prometheus",
+          "lastError": "",
+          "lastScrape": "2026-12-01T20:05:24.525759448Z",
+          "lastScrapeDuration": 0.010511566,
+          "health": "up",
+          "scrapeInterval": "15s",
+          "scrapeTimeout": "10s"
+        },
+        {
+          "discoveredLabels": {
+            "__address__": "host.docker.internal:9100",
+            "__always_scrape_classic_histograms__": "false",
+            "__convert_classic_histograms_to_nhcb__": "false",
+            "__metrics_path__": "/metrics",
+            "__scheme__": "http",
+            "__scrape_interval__": "15s",
+            "__scrape_native_histograms__": "false",
+            "__scrape_timeout__": "10s",
+            "job": "node"
+          },
+          "labels": {
+            "instance": "host.docker.internal:9100",
+            "job": "node"
+          },
+          "scrapePool": "node",
+          "scrapeUrl": "http://host.docker.internal:9100/metrics",
+          "globalUrl": "http://host.docker.internal:9100/metrics",
+          "lastError": "",
+          "lastScrape": "2026-12-01T20:05:32.483717033Z",
+          "lastScrapeDuration": 0.040309198,
+          "health": "up",
+          "scrapeInterval": "15s",
+          "scrapeTimeout": "10s"
+        }
+      ],
+      "droppedTargets": [],
+      "droppedTargetCounts": {
+        "backend": 0,
+        "node": 0
+      }
+    }
+  },
+  "config_sha256": "e960e07b57a6d6e2786ba3c71ca391b11e6f51bbf441c33e40d528517dc52e05"
+}

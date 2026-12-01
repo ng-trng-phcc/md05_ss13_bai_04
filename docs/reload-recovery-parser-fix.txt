@@ -1,0 +1,14 @@
+Checking /etc/prometheus/prometheus.yml
+ SUCCESS: /etc/prometheus/prometheus.yml is valid prometheus config file syntax
+
+Checking /etc/prometheus/prometheus.yml
+ SUCCESS: /etc/prometheus/prometheus.yml is valid prometheus config file syntax
+
+HTTP status: 200
+ACTIVE CONFIG environment= None
+ID unchanged: 24c1cb0722c901762fe114e62f66921154bc43f7144594890c7c8e4fe143f17b
+StartedAt unchanged: 2026-12-01T20:12:57.866550181Z
+process_start_time_seconds unchanged: 1796155977.09
+Reload successful: 1.0
+Reload timestamp: 1796156398.1828058
+backend/node UP after a real post-reload scrape; no restart.

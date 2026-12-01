@@ -1,0 +1,4 @@
+volumes:
+  prometheus-data:
+    external: true
+    name: ${EXISTING_PROMETHEUS_VOLUME:?Set verified historical volume in .env}

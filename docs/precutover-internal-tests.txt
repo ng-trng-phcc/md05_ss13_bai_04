@@ -1,0 +1,8 @@
+GET http://ecommerce-api:8080/api/products -> 200 [{"id": 1, "name": "Laptop", "price": 999.99}, {"id": 2, "name": "Mouse", "price": 19.5}, {"id": 3, "name": "Keyboard", "price": 49.0}, {"id": 4, "name": "Monitor", "price": 189.75}]
+GET http://ecommerce-api:8080/api/products/1 -> 200 {"id": 1, "name": "Laptop", "price": 999.99}
+GET http://ecommerce-api:8080/actuator/health -> 200 {'status': 'UP'}
+GET http://ecommerce-api:8080/actuator/prometheus -> 200, real JVM metrics
+10 additional normal product requests generated; no mock metrics.
+ss13-compose-monitoring_default driver=bridge subnet=[{"Subnet":"172.19.0.0/16","Gateway":"172.19.0.1"}] containers={"3afc6395c78c09cac934d05f3fca9b9d9322da3c95a0952b76b895c5b3d908c2":{"Name":"ss13-compose-monitoring-ecommerce-api-1","EndpointID":"4be640cdd451ae30dd5d61df584df3e1fcdd8647d1b79b10320404c84982cf70","MacAddress":"d6:c9:63:e6:b8:b7","IPv4Address":"172.19.0.2/16","IPv6Address":""}}
+
+Backend user= 10001:10001 Host PortBindings= {}
